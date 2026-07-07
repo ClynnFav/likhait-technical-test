@@ -7,6 +7,7 @@ import CategoryBreakdown from "../components/CategoryBreakdown";
 import { CalendarExpenseTable } from "../components/CalendarExpenseTable";
 import { ExpenseForm } from "../components/ExpenseForm";
 import { Modal, Button } from "../vibes";
+import { formatDate } from "../utils/expenseUtils";
 import { COLORS } from "../constants/colors";
 
 const HistoryPage: React.FC = () => {
@@ -185,6 +186,7 @@ const HistoryPage: React.FC = () => {
         title="Add New Expense"
       >
         <ExpenseForm
+          initialData={{ date: formatDate(new Date(selectedYear, selectedMonth - 1, 1)) }}
           onSubmit={handleAddExpense}
           onCancel={() => setIsModalOpen(false)}
         />
