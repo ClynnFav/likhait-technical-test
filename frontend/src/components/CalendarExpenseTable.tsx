@@ -152,7 +152,7 @@ export function CalendarExpenseTable({
                 {formatCurrency(expense.amount)}
               </td>
               <td style={{ ...tdStyle, textAlign: "center" }}>
-                <div style={actionButtonsStyle}>
+                <div style={{ ...actionButtonsStyle, justifyContent: "center" }}>
                   <Button
                     variant="secondary"
                     size="small"
