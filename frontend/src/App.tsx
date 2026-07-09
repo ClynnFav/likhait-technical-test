@@ -1,11 +1,35 @@
-import React, { useState } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import Sidebar from "./components/Sidebar";
 import HistoryPage from "./pages/HistoryPage";
+import { AddCategoryForm } from "./components/AddCategoryForm";
+import { Modal } from "./vibes";
 import { COLORS } from "./constants/colors";
+import { Category } from "./types";
+import { fetchCategories } from "./services/api";
 
 function App() {
   const [currentPage, setCurrentPage] = useState("history");
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
+  const [categories, setCategories] = useState<Category[]>([]);
+  const [showAddCategoryModal, setShowAddCategoryModal] = useState(false);
+
+  const loadCategories = useCallback(async () => {
+    try {
+      const data = await fetchCategories();
+      setCategories(data);
+    } catch (error) {
+      console.error("Failed to fetch categories:", error);
+    }
+  }, []);
+
+  useEffect(() => {
+    loadCategories();
+  }, [loadCategories]);
+
+  const handleAddCategorySuccess = () => {
+    setShowAddCategoryModal(false);
+    loadCategories();
+  };
 
   const appStyle: React.CSSProperties = {
     display: "flex",
@@ -30,10 +54,22 @@ function App() {
         onNavigate={setCurrentPage}
         isCollapsed={isSidebarCollapsed}
         onToggleCollapse={handleToggleSidebar}
+        onAddCategory={() => setShowAddCategoryModal(true)}
       />
       <main style={mainStyle}>
-        {currentPage === "history" && <HistoryPage />}
+        {currentPage === "history" && <HistoryPage categories={categories} />}
       </main>
+
+      <Modal
+        isOpen={showAddCategoryModal}
+        onClose={() => setShowAddCategoryModal(false)}
+        title="Add New Category"
+      >
+        <AddCategoryForm
+          onSuccess={handleAddCategorySuccess}
+          onCancel={() => setShowAddCategoryModal(false)}
+        />
+      </Modal>
     </div>
   );
 }

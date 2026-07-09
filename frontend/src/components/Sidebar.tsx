@@ -6,6 +6,7 @@ interface SidebarProps {
   currentPage?: string;
   isCollapsed?: boolean;
   onToggleCollapse?: () => void;
+  onAddCategory?: () => void;
 }
 
 const Sidebar: React.FC<SidebarProps> = ({
@@ -13,6 +14,7 @@ const Sidebar: React.FC<SidebarProps> = ({
   currentPage = "history",
   isCollapsed = false,
   onToggleCollapse,
+  onAddCategory,
 }) => {
   const sidebarStyle: React.CSSProperties = {
     width: isCollapsed ? "80px" : "360px",
@@ -107,6 +109,30 @@ const Sidebar: React.FC<SidebarProps> = ({
     display: isCollapsed ? "none" : "inline",
   };
 
+  const dividerStyle: React.CSSProperties = {
+    height: "1px",
+    background: COLORS.primary.p04,
+    margin: "8px 16px",
+    opacity: 0.3,
+  };
+
+  const actionButtonStyle: React.CSSProperties = {
+    width: "100%",
+    padding: isCollapsed ? "16px" : "16px 24px",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: isCollapsed ? "center" : "flex-start",
+    gap: "16px",
+    background: "transparent",
+    border: "none",
+    cursor: "pointer",
+    fontSize: "18px",
+    fontWeight: 500,
+    color: COLORS.primary.p09,
+    textAlign: "left",
+    transition: "background 0.2s",
+  };
+
   return (
     <aside style={sidebarStyle}>
       <div style={headerStyle}>
@@ -167,6 +193,32 @@ const Sidebar: React.FC<SidebarProps> = ({
             <line x1="3" y1="10" x2="21" y2="10" />
           </svg>
           <span style={navTextStyle}>History</span>
+        </button>
+
+        <div style={dividerStyle} />
+
+        <button
+          style={actionButtonStyle}
+          onClick={onAddCategory}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.background = COLORS.primary.p02;
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.background = "transparent";
+          }}
+        >
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+          >
+            <line x1="12" y1="5" x2="12" y2="19" />
+            <line x1="5" y1="12" x2="19" y2="12" />
+          </svg>
+          <span style={navTextStyle}>Add Category</span>
         </button>
       </nav>
     </aside>
